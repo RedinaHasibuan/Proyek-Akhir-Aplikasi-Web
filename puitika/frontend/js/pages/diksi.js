@@ -243,7 +243,7 @@ function cari(root) {
       const r = await api("/api/diksi/search", { method: "POST", body: { deskripsi: t, emosi: emosi.value || undefined, top_k: 8 } });
       clear(out);
       if (!r.hasil.length) return out.append(el("p", { class: "empty" }, "Belum ada kata yang cocok. Coba pakai kata lain dalam gambaranmu."));
-      out.append(el("ul", { class: "word-list reveal" }, r.hasil.map((w) => wordItem(w, { onPick: (k) => { location.hash = "#/diksi/kamus/" + encodeURIComponent(k); } }))), el("p", { class: "notice" }, r.catatan));
+      out.append(el("ul", { class: "word-list reveal" }, r.hasil.map((w) => wordItem(w, { onPick: (k) => { location.hash = "#/diksi/kamus/" + encodeURIComponent(k); } }))), el("p", { class: "notice warn" }, "Kata-kata ini disarankan berdasarkan kemiripan kosakata. Periksa makna, nuansa, dan konteksnya sebelum memilih yang paling sesuai untuk puisimu."));
     } catch (e) {
       clear(out).append(errorBox(e.message));
     }

@@ -204,18 +204,39 @@ def _normalisasi_tema(tema):
 
 
 def _ringkasan(st, menonjol, sen, tema):
-    parts = [f"Puisi ini terdiri atas {st['n_bait']} bait dan {st['n_baris']} baris."]
-    if menonjol:
-        parts.append("Kata yang menonjol: " + ", ".join(m["kata"] for m in menonjol[:4]) + ".")
-    if sen["label"] != "tidak cukup sinyal":
-        parts.append(f"Berdasarkan daftar kata, suasananya {sen['label']}.")
-    if tema and tema.get("kandidat"):
-        k = tema["kandidat"][0]
-        label = k.get("label") if isinstance(k, dict) else (k[0] if isinstance(k, (tuple, list)) and k else str(k))
-        if label:
-            parts.append(f"Model menyarankan tema {label}" + ("." if tema.get("yakin") else " (tidak yakin)."))
-    return " ".join(parts)
+    parts = [
+        f"Puisi ini terdiri atas {st['n_bait']} bait dan {st['n_baris']} baris."
+    ]
 
+    if menonjol:
+        parts.append(
+            "Kata yang menonjol: "
+            + ", ".join(m["kata"] for m in menonjol[:4])
+            + "."
+        )
+
+    if sen["label"] != "tidak cukup sinyal":
+        parts.append(
+            f"Berdasarkan daftar kata, suasananya {sen['label']}."
+        )
+
+    if tema and tema.get("kandidat"):
+        kandidat = tema["kandidat"][0]
+
+        if isinstance(kandidat, dict):
+            label = kandidat.get("label")
+        elif isinstance(kandidat, (tuple, list)):
+            label = kandidat[0] if kandidat else None
+        else:
+            label = str(kandidat) if kandidat is not None else None
+
+        if label:
+            parts.append(
+                f"Sistem memperkirakan kecenderungan tema "
+                f"{label} berdasarkan pola kata yang terdeteksi."
+            )
+
+    return " ".join(parts)
 
 def analyze_makna(db, text, model_dir):
     st = analysis.stats(text)

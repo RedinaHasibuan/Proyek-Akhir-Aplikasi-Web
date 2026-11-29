@@ -117,10 +117,10 @@ export async function render(root, args, alive) {
   function suggestion(r) {
     const out = [];
     const t = r.tema;
-    out.push(el("div", { class: "sec" }, el("h3", null, "Saran tema"),
+    out.push(el("div", { class: "sec" }, el("h3", null, "Kecenderungan tema"),
       !t ? el("p", { class: "muted" }, r.galat_model || "Model tema belum tersedia. Latih dulu dengan train_model.py setelah puisimu cukup berlabel.")
         : el("div", null,
-            t.yakin ? null : el("p", { class: "muted" }, "Model belum yakin. Anggap ini petunjuk kasar saja."),
+            el("p", { class: "muted" }, "Sistem memperkirakan tema dari pola kata dalam tulisanmu. Gunakan sebagai arah awal dan sesuaikan dengan maksud puisimu."),
             el("ul", { class: "pad-list" }, t.kandidat.map((k) => el("li", null,
               el("div", { class: "bar-row", style: { gridTemplateColumns: "5.5rem minmax(0,1fr) 3rem" } },
                 el("span", { class: "lab" }, cap(k.label)), el("span", { class: "track" }, el("span", { class: "fill", style: { width: Math.round(k.prob * 100) + "%" } })), el("span", { class: "val" }, Math.round(k.prob * 100) + "%")),

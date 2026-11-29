@@ -1184,3 +1184,97 @@ body.focus-reading .detail-toolbar .back { display: none; }
   .teman-source-badge { white-space: normal; text-align: center; }
   .teman-composer-meta span:last-child { display: none; }
 }
+
+
+/* ================================================================
+   MAKNA PUISI — tata letak lebih lapang dan jarak antarkomponen
+   ================================================================ */
+@media (min-width: 901px) {
+  .main-content:has(.makna-page-head) {
+    max-width: 1460px;
+  }
+}
+.makna-page { width: 100%; min-width: 0; }
+.makna-page-head { margin-bottom: 20px; }
+.makna-page-head p { max-width: 72ch; }
+.makna-page .notice.warn {
+  width: min(100%, 980px);
+  max-width: 980px;
+  margin: 0 0 28px;
+  padding: 14px 18px;
+  line-height: 1.75;
+}
+.makna-page .makna-in {
+  width: 100%;
+  max-width: none;
+  gap: 17px;
+  margin: 0 0 34px;
+  padding: clamp(19px, 2.2vw, 28px);
+}
+.makna-page .makna-in textarea {
+  min-height: 225px;
+  padding: 20px;
+  line-height: 1.8;
+  resize: vertical;
+}
+.makna-output-title {
+  margin: 30px 0 22px;
+  font-size: clamp(1.5rem, 1.25rem + .85vw, 2rem);
+  line-height: 1.25;
+}
+.makna-page .makna-out {
+  width: 100%;
+  max-width: none;
+  margin-top: 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(17px, 1.7vw, 25px);
+  align-items: start;
+}
+.makna-page .makna-out > .summary {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: clamp(20px, 2vw, 28px);
+  line-height: 1.8;
+}
+.makna-page .makna-out > .keyline {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 22px 26px;
+}
+.makna-page .makna-out > .block {
+  min-width: 0;
+  height: auto;
+  align-self: start;
+  padding: clamp(19px, 1.8vw, 26px);
+  border-radius: 16px;
+}
+.makna-page .makna-out > .block h2 { margin-bottom: 17px; }
+.makna-page .makna-out .chart-note { margin: 0 0 15px; line-height: 1.7; }
+.makna-page .makna-out .figlist { gap: 14px; margin-top: 14px; }
+.makna-page .makna-out > .notice {
+  width: 100%;
+  max-width: none;
+  margin: 2px 0 0;
+  padding: 15px 19px;
+  grid-column: 1 / -1;
+}
+@media (max-width: 900px) {
+  .main-content:has(.makna-page-head) { max-width: none; }
+  .makna-page .makna-out { grid-template-columns: minmax(0, 1fr); gap: 17px; }
+  .makna-page .makna-out > .summary,
+  .makna-page .makna-out > .keyline,
+  .makna-page .makna-out > .notice { grid-column: 1; }
+}
+@media (max-width: 640px) {
+  .makna-page-head { margin-bottom: 16px; }
+  .makna-page .notice.warn { margin-bottom: 20px; padding: 12px 14px; }
+  .makna-page .makna-in { margin-bottom: 25px; padding: 15px; }
+  .makna-page .makna-in textarea { min-height: 190px; padding: 15px; }
+  .makna-output-title { margin: 23px 0 17px; }
+  .makna-page .makna-out { gap: 14px; }
+  .makna-page .makna-out > .summary,
+  .makna-page .makna-out > .keyline { padding: 18px; }
+  .makna-page .makna-out > .block { padding: 17px; }
+}

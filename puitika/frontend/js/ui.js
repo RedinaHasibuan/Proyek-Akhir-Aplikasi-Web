@@ -136,7 +136,7 @@ export function wordItem(w, { onPick } = {}) {
     onPick ? el("button", { class: "linkbtn w", type: "button", onclick: () => onPick(w.kata) }, w.kata) : el("span", { class: "w" }, w.kata),
     w.kelas_kata ? el("span", { class: "pos" }, w.kelas_kata) : null,
     w.emosi ? el("span", { class: "tag" }, w.emosi) : null,
-    typeof w.skor === "number" ? el("span", { class: "score" }, `kecocokan ${Math.round(w.skor * 100)}%`) : null
+    typeof w.skor === "number" ? el("span", { class: "score" }, `kemiripan ${Math.round(w.skor * 100)}%`) : null
   );
   return el(
     "li",

@@ -57,7 +57,7 @@ def register(app):
         hasil = dr.search_description(db(), text, top_k=top_k, emosi=emosi)
         return jsonify(
             hasil=hasil,
-            catatan="Pencocokan berdasarkan kemiripan kata, bukan pemahaman makna; periksa nuansa tiap kata sebelum memakainya.",
+            catatan="Kata-kata ini disarankan berdasarkan kemiripan kosakata. Periksa makna, nuansa, dan konteksnya sebelum memilih yang paling sesuai untuk puisimu.",
         )
 
     @app.post("/api/diksi/chat")

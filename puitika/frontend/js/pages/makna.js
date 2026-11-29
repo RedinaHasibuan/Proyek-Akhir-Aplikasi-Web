@@ -2,18 +2,20 @@ import { api, clear, el, errorBox, cap, shared } from "../ui.js";
 import { barList, diverging } from "../charts.js";
 
 export async function render(root, args, alive) {
+  const page = el("div", { class: "makna-page" });
   const out = el("div", { "aria-live": "polite" });
-  const head = el("header", { class: "page-head" }, el("span", { class: "eyebrow" }, "ANALISIS TEKS · EKSPLORASI MAKNA"), el("h1", null, "Makna Puisi"),
+  const head = el("header", { class: "page-head makna-page-head" }, el("span", { class: "eyebrow" }, "ANALISIS TEKS · EKSPLORASI MAKNA"), el("h1", null, "Makna Puisi"),
     el("p", null, "Kata penting, frasa kiasan, dan kecenderungan suasana dari sebuah puisi."));
-  const warn = el("p", { class: "notice warn" }, "Ini analisis berbasis aturan dan daftar kata, bukan pemahaman makna. Penanda kiasan bisa meleset, dan skor suasana belum diuji terhadap penilaian pembaca. Pakai sebagai bahan berpikir, bukan sebagai tafsir.");
+  const warn = el("p", { class: "notice warn" }, "Hasil analisis ini merupakan petunjuk awal dari sistem berdasarkan pola kata yang terdeteksi. Gunakan untuk mengeksplorasi puisi; penafsiran akhir tetap dapat berbeda sesuai konteks dan sudut pandang pembaca.");
 
   if (args[0] === "puisi" && args[1]) {
-    root.append(el("a", { class: "back", href: "#/perpustakaan/" + encodeURIComponent(args[1]) }, "Kembali ke puisi"), head, warn, out);
+    page.append(el("a", { class: "back", href: "#/perpustakaan/" + encodeURIComponent(args[1]) }, "Kembali ke puisi"), head, warn, out);
+    root.append(page);
     out.append(el("p", { class: "loading" }, "Menganalisis…"));
     try {
       const r = await api("/api/poems/" + encodeURIComponent(args[1]) + "/makna");
       if (!alive()) return;
-      clear(out).append(el("h2", { style: { marginBottom: "1.5rem" } }, r.title), result(r));
+      clear(out).append(el("h2", { class: "makna-output-title" }, r.title), result(r));
     } catch (e) {
       clear(out).append(errorBox(e.message));
     }
@@ -36,10 +38,11 @@ export async function render(root, args, alive) {
       btn.disabled = false;
     }
   }
-  root.append(head, warn,
+  page.append(head, warn,
     el("form", { class: "makna-in", onsubmit: (e) => { e.preventDefault(); shared.maknaText = text.value; run(); } },
       el("label", { class: "field", for: "m-in" }, el("span", null, shared.maknaTitle ? `Teks dari Studio: ${shared.maknaTitle}` : "Teks puisi"), text), el("div", null, btn)),
     out);
+  root.append(page);
   if (text.value.trim()) run();
 }
 
@@ -89,11 +92,9 @@ function result(r) {
   sections.push(el("section", { class: "block" }, el("h2", null, "Kecenderungan suasana"), sb));
 
   // tema
-  sections.push(el("section", { class: "block" }, el("h2", null, "Saran tema"),
+  sections.push(el("section", { class: "block" }, el("h2", null, "Kecenderungan tema"),
     tema && tema.kandidat.length
-      ? [tema.yakin ? null : el("p", { class: "muted" }, "Model belum yakin; anggap ini petunjuk kasar."), barList(tema.kandidat.map((k) => ({ label: cap(k.label), value: Math.round(k.prob * 100) })), { format: (v) => v + "%" })]
-      : el("p", { class: "empty" }, "Model tema belum dilatih, jadi belum ada saran.")));
-
-  sections.push(el("p", { class: "notice" }, r.catatan));
+      ? [el("p", { class: "chart-note theme-guidance" }, "Sistem memperkirakan tema dari pola kata yang muncul dalam puisi. Persentase menunjukkan skor kecenderungan sistem, bukan kepastian makna; hasilnya dapat berbeda sesuai konteks dan pembacaan setiap orang."), barList(tema.kandidat.map((k) => ({ label: cap(k.label), value: Math.round(k.prob * 100) })), { format: (v) => v + "%" })]
+      : el("p", { class: "empty" }, "Saran tema belum tersedia untuk teks ini.")));
   return el("div", { class: "makna-out" }, sections);
 }

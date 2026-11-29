@@ -72,10 +72,9 @@ def all_entries(db):
 
 
 def word_keys(db):
-    """Ambil himpunan kata kamus dalam bentuk normalisasi untuk pencocokan token."""
+    """Himpunan word_key semua entri (untuk mencocokkan kata dalam teks puisi)."""
     with db.cursor() as cur:
-        rows = cur.execute("SELECT word FROM dictionary_entries").all()
-    return {word_key(row["word"]) for row in rows}
+        return {r["word_key"] for r in cur.execute("SELECT word_key FROM dictionary_entries").all()}
 
 
 def count_entries(db):
@@ -167,8 +166,16 @@ def reset_cache():
 
 
 def _doc(r):
+    """Susun dokumen pencarian dengan bobot lebih kuat pada lema/kata utama.
+
+    Kata utama diulang agar pencarian bentuk berimbuhan (mis. "ditakdirkan"
+    yang dipotong menjadi "takdir") tidak kalah dari entri lain yang hanya
+    menyebut lema tersebut di makna atau kata kuncinya. Kata kunci tetap
+    diulang dua kali untuk menjaga kemampuan mencari berdasarkan deskripsi.
+    """
     kw = r["keywords"] or ""
-    return f"{r['word']} {kw} {kw} {r['meaning']} {r['nuance'] or ''}"
+    word = r["word"]
+    return f"{word} {word} {word} {kw} {kw} {r['meaning']} {r['nuance'] or ''}"
 
 
 def _build_index(db):
